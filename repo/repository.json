@@ -1,4 +1,9 @@
 {
     "name": "Official OMNIS Repo",
-    "creator": "OMNIS Corporation"
+    "creator": "OMNIS Corporation",
+    "apps": [
+        "test1",
+        "test2"
+    ],
+    "games": []
 }
