@@ -3,7 +3,7 @@
     "creator": "OMNIS Corporation",
     "apps": [
         "test1",
-        "test2"
+        "omnis-sdk"
     ],
     "games": []
 }
