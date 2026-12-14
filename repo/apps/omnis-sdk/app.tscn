@@ -1,0 +1,270 @@
+[gd_scene format=3 uid="uid://0hfnns6gmfgs"]
+
+[ext_resource type="StyleBox" uid="uid://dauq37k6c44g0" path="res://window.tres" id="1_00e0f"]
+[ext_resource type="StyleBox" uid="uid://cv2jcip3pwmfg" path="res://content.tres" id="2_ysnuq"]
+
+[sub_resource type="GDScript" id="GDScript_2t36a"]
+script/source = "extends Panel
+
+func _ready() -> void:
+    scale = Vector2(0.9, 0.9)
+    pivot_offset = size / 2.0
+    modulate.a = 0.0
+    rotation_degrees = 360
+    var tween = create_tween()
+    tween.set_trans(Tween.TRANS_CUBIC)
+    tween.set_ease(Tween.EASE_OUT)
+    tween.set_parallel(true)
+    tween.tween_property(self, \"scale\", Vector2(1.36, 1.36), 0.5)
+    tween.tween_property(self, \"modulate:a\", 1.0, 0.5)
+    tween.tween_property(self, \"rotation_degrees\", 0.0, 0.5)
+"
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qbwvd"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qbwvd"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 0.6)
+corner_radius_top_left = 1234123
+corner_radius_top_right = 1234123
+corner_radius_bottom_right = 1234123
+corner_radius_bottom_left = 1234123
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i4801"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.1, 0.1, 0.3)
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 0.3)
+corner_radius_top_left = 1234123
+corner_radius_top_right = 1234123
+corner_radius_bottom_right = 1234123
+corner_radius_bottom_left = 1234123
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d7sxu"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.75)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 1234123
+corner_radius_top_right = 1234123
+corner_radius_bottom_right = 1234123
+corner_radius_bottom_left = 1234123
+corner_detail = 5
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="GDScript" id="GDScript_psots"]
+script/source = "extends Label
+
+var _dragging: bool = false
+var _drag_offset: Vector2 = Vector2.ZERO
+
+
+func _ready() -> void:
+	mouse_filter = MOUSE_FILTER_STOP
+
+
+func _gui_input(event: InputEvent) -> void:
+	var target := get_parent() as Node2D
+	if target == null and get_parent() is Control:
+		# Si el padre es un Control (como un Panel o Window/Container):
+		var ctrl := get_parent() as Control
+		_handle_drag(event, ctrl)
+		return
+
+	if target != null:
+		_handle_drag(event, target)
+
+
+func _handle_drag(event: InputEvent, node: Node) -> void:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		if event.pressed:
+			_dragging = true
+			_drag_offset = event.global_position - node.global_position
+		else:
+			_dragging = false
+	elif event is InputEventMouseMotion and _dragging:
+		node.global_position = event.global_position - _drag_offset
+"
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mrlsm"]
+bg_color = Color(0.790269, 0, 0.14277175, 1)
+corner_radius_top_right = 25
+
+[sub_resource type="GDScript" id="GDScript_d4j1b"]
+script/source = "extends Panel
+
+var closing := false
+
+func _ready() -> void:
+	mouse_filter = Control.MOUSE_FILTER_STOP
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT and event.is_released():
+			if Rect2(Vector2.ZERO, size).has_point(get_local_mouse_position()):
+				Close()
+
+func Close() -> void:
+	if closing:
+		return
+
+	closing = true
+
+	var parent = get_parent()
+
+	parent.scale = Vector2(1.36, 1.36)
+	parent.modulate.a = 1.0
+	parent.pivot_offset = parent.size / 2.0
+
+	var tween = create_tween()
+	tween.set_parallel(true)
+	tween.set_trans(Tween.TRANS_CUBIC)
+	tween.set_ease(Tween.EASE_OUT)
+
+	tween.tween_property(parent, \"scale\", Vector2(0.9, 0.9), 0.5)
+	tween.tween_property(parent, \"modulate:a\", 0.0, 0.5)
+	tween.tween_property(parent, \"rotation_degrees\", -360, 0.5)
+	
+
+	await tween.finished
+
+	parent.queue_free()
+"
+
+[node name="Window" type="Panel" unique_id=129506334]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -213.23523
+offset_top = -196.32349
+offset_right = 213.23523
+offset_bottom = 196.32349
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.36, 1.36)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_styles/panel = ExtResource("1_00e0f")
+script = SubResource("GDScript_2t36a")
+
+[node name="Content" type="Panel" parent="." unique_id=1654910581]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 29.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = ExtResource("2_ysnuq")
+
+[node name="Content" type="Panel" parent="Content" unique_id=1178983798]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 15.714294
+offset_top = 15.0
+offset_right = -15.714294
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_qbwvd")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Content/Content" unique_id=279057397]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="Content/Content/VBoxContainer" unique_id=650890312]
+layout_mode = 2
+text = "Wha- Wha- What?!"
+horizontal_alignment = 1
+
+[node name="LineEdit" type="LineEdit" parent="Content/Content/VBoxContainer" unique_id=1206090533]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_qbwvd")
+theme_override_styles/read_only = SubResource("StyleBoxFlat_i4801")
+theme_override_styles/focus = SubResource("StyleBoxFlat_d7sxu")
+alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="Content/Content/VBoxContainer" unique_id=87172539]
+layout_mode = 2
+alignment = 1
+
+[node name="Button" type="Button" parent="Content/Content/VBoxContainer/Buttons" unique_id=925073027]
+layout_mode = 2
+text = "Ok!"
+
+[node name="Button2" type="Button" parent="Content/Content/VBoxContainer/Buttons" unique_id=635939857]
+layout_mode = 2
+text = "Yes"
+
+[node name="Button3" type="Button" parent="Content/Content/VBoxContainer/Buttons" unique_id=1823029928]
+layout_mode = 2
+text = "No"
+
+[node name="Button4" type="Button" parent="Content/Content/VBoxContainer/Buttons" unique_id=1719525021]
+layout_mode = 2
+text = "Continue"
+
+[node name="Button5" type="Button" parent="Content/Content/VBoxContainer/Buttons" unique_id=1357668053]
+layout_mode = 2
+text = "Exit"
+
+[node name="Label" type="Label" parent="." unique_id=372149386]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_right = -27.0
+offset_bottom = 29.0
+grow_horizontal = 2
+text = "Omnis SDK"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = SubResource("GDScript_psots")
+
+[node name="CloseButton" type="Panel" parent="." unique_id=426537535]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -27.0
+offset_bottom = 29.0
+grow_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_mrlsm")
+script = SubResource("GDScript_d4j1b")
+
+[node name="Label" type="Label" parent="CloseButton" unique_id=2125398440]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "X"
+horizontal_alignment = 1
+vertical_alignment = 1
